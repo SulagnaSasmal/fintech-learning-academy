@@ -50,6 +50,14 @@
       if (label) label.textContent = pct + '%';
     });
 
+    /* Open the module named in the address, such as #module-2 */
+    function openLinkedModule() {
+      const target = location.hash.startsWith('#module-') && document.getElementById(location.hash.slice(1));
+      if (target) target.classList.add('open');
+    }
+    openLinkedModule();
+    window.addEventListener('hashchange', openLinkedModule);
+
     /* Module accordion toggle */
     document.querySelectorAll('.module-header').forEach(header => {
       header.addEventListener('click', function () {
@@ -65,6 +73,7 @@
         if (question.dataset.answered) return;
         question.dataset.answered = 'true';
         const isCorrect = this.dataset.correct === 'true';
+        question.dataset.result = isCorrect ? 'correct' : 'incorrect';
         this.classList.add(isCorrect ? 'correct' : 'incorrect');
         if (!isCorrect) {
           question.querySelector('[data-correct="true"]')?.classList.add('correct');
@@ -78,7 +87,7 @@
     const questions = document.querySelectorAll('.quiz-question');
     const answered = document.querySelectorAll('.quiz-question[data-answered]').length;
     if (answered < questions.length) return;
-    const correct = document.querySelectorAll('.quiz-option.correct').length;
+    const correct = document.querySelectorAll('.quiz-question[data-result="correct"]').length;
     const scoreEl = document.getElementById('quiz-score');
     const scoreCount = document.getElementById('score-count');
     if (scoreEl) scoreEl.style.display = 'block';

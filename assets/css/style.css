@@ -443,3 +443,10 @@ body { font-family: var(--font-body); background: var(--bg); color: var(--text);
 }
 .theme-toggle:hover { background: var(--bg-hover); color: var(--text); }
 
+
+/* Lessons shown as an outline (no page to open) */
+.lesson-outline { cursor: default; align-items: flex-start; }
+.course-hero-grid { display: grid; grid-template-columns: 1fr 280px; gap: 3rem; align-items: start; margin-top: 0.5rem; }
+@media (max-width: 768px) { .course-hero-grid { grid-template-columns: 1fr; gap: 1.5rem; } }
+.lesson-duration { white-space: nowrap; }
+.lesson-outline:hover { color: var(--text-2); }

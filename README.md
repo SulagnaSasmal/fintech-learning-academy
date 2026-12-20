@@ -19,6 +19,7 @@ A multi-module, LMS-style learning site covering payments infrastructure, fraud 
 
 - **Module accordion navigation** — expand/collapse curriculum inline
 - **Progress tracking** — localStorage-based lesson completion
+- **Course outlines** — every lesson listed with its main point
 - **Sample lesson** — full 800+ word article with content, callouts, code examples, and key term sidebar
 - **Interactive quiz** — 5-question knowledge check with instant scoring
 - **Certificate of completion** — printable, user-editable certificate UI
@@ -36,6 +37,9 @@ A multi-module, LMS-style learning site covering payments infrastructure, fraud 
 fintech-learning-academy/
 ├── index.html               Course catalog home
 ├── course-payments.html     Payments Fundamentals course page
+├── course-fraud.html        Fraud Detection & Prevention course outline
+├── course-ach.html          ACH Processing Deep Dive course outline
+├── course-compliance.html   AML & Compliance Fundamentals course outline
 ├── lesson.html              Sample lesson: Payment Definition & Types
 ├── quiz.html                Module 1 knowledge check quiz
 ├── certificate.html         Certificate of completion UI

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn how ACH payments work in the United States: file structure, SEC codes, settlement windows, returns, and Same Day ACH.">
+<title>ACH Processing Deep Dive — FinTech Learning Academy</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+<script>(function(){var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribute("data-theme",t);else if(window.matchMedia("(prefers-color-scheme:dark)").matches)document.documentElement.setAttribute("data-theme","dark");else document.documentElement.setAttribute("data-theme","light");})()</script>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-brand">FinTech<span>·</span>Academy</a>
+    <div class="nav-links">
+      <a href="index.html" class="nav-link">Courses</a>
+      <a href="course-payments.html" class="nav-link">Payments</a>
+      <a href="course-fraud.html" class="nav-link">Fraud</a>
+      <a href="course-ach.html" class="nav-link active">ACH</a>
+      <a href="course-compliance.html" class="nav-link">Compliance</a>
+    </div>
+    <div class="nav-actions">
+      <a href="#modules" class="btn btn-primary btn-sm">View Modules →</a>
+    </div>
+  </div>
+  <button class="theme-toggle" id="theme-toggle" aria-label="Toggle dark mode">&#9680;</button>
+</nav>
+
+<!-- COURSE HERO -->
+<section style="background:var(--bg-card);border-bottom:1px solid var(--border);padding:3rem 0;">
+  <div class="container">
+    <div class="breadcrumb">
+      <a href="index.html">Academy</a>
+      <span class="breadcrumb-sep">›</span>
+      <span>ACH Processing Deep Dive</span>
+    </div>
+    <div class="course-hero-grid">
+      <div>
+        <div style="display:flex;gap:0.5rem;margin-bottom:1rem;flex-wrap:wrap;">
+          <span class="badge badge-amber">BEGINNER</span>
+          <span class="badge badge-gray">3 Modules · 10 Lessons</span>
+          <span class="badge badge-gray">~2.5 hours</span>
+        </div>
+        <h1 style="font-family:var(--font-display);font-size:2rem;font-weight:800;color:var(--text);letter-spacing:-0.025em;margin-bottom:0.75rem;">ACH Processing Deep Dive</h1>
+        <p style="color:var(--text-2);font-size:0.95rem;line-height:1.85;max-width:580px;margin-top:0.75rem;">The ACH network moves payroll, bill payments, and account-to-account transfers between US bank accounts in batches. This course follows an ACH entry from the originator’s file to settlement, and then through a return.</p>
+        <p style="color:var(--text-2);font-size:0.95rem;line-height:1.85;max-width:580px;margin-top:0.75rem;">It is written for operations staff who handle files and exceptions, and for developers who build or support ACH integrations.</p>
+      </div>
+      <div>
+        <div style="background:var(--bg);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;">
+          <div style="font-family:var(--font-display);font-weight:700;color:var(--text);margin-bottom:1rem;font-size:0.9rem;">Course Overview</div>
+          <div style="display:flex;flex-direction:column;gap:0.75rem;font-size:0.82rem;color:var(--text-2);">
+            <div style="display:flex;justify-content:space-between;gap:1rem;"><span>Duration</span><strong style="color:var(--text);text-align:right;">~2.5 hours</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;"><span>Modules</span><strong style="color:var(--text);text-align:right;">3</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;"><span>Lessons</span><strong style="color:var(--text);text-align:right;">10</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;"><span>Level</span><strong style="color:var(--text);text-align:right;">Beginner</strong></div>
+            <div style="display:flex;justify-content:space-between;gap:1rem;"><span>Prerequisites</span><strong style="color:var(--text);text-align:right;">None</strong></div>
+          </div>
+          <hr style="border:none;border-top:1px solid var(--border);margin:1rem 0;">
+          <div style="font-size:0.8rem;font-weight:700;color:var(--text);margin-bottom:0.5rem;">Skills you'll gain</div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.35rem;">
+            <span class="skill-chip">Nacha Rules</span>
+            <span class="skill-chip">SEC Codes</span>
+            <span class="skill-chip">File Format</span>
+            <span class="skill-chip">Return Codes</span>
+            <span class="skill-chip">Same Day ACH</span>
+            <span class="skill-chip">Settlement</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="section" id="modules">
+  <div class="container-narrow">
+    <p class="section-label">Curriculum</p>
+    <h2 class="section-title">Course Modules</h2>
+    <p class="section-sub">Each lesson is shown as an outline with its main point. Select a module to open or close it.</p>
+
+    <div class="module-list">
+
+      <!-- Module 1 -->
+      <div id="module-1" class="module-item open">
+        <div class="module-header">
+          <div class="module-number">1</div>
+          <div class="module-title-wrap">
+            <div class="module-title">How the ACH Network Works</div>
+            <div class="module-subtitle">3 lessons · ~44 min</div>
+          </div>
+          <span class="module-chevron">›</span>
+        </div>
+        <div class="module-lessons">
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>1.1 — Participants: Originator, ODFI, Operator, RDFI, and Receiver<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">The originator sends entries through its bank, the ODFI. An ACH operator, either the Federal Reserve or The Clearing House, sorts them and passes them to the receiver’s bank, the RDFI.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>1.2 — Credits, Debits, and Batch Processing<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">A credit pushes money to the receiver, such as payroll. A debit pulls money from the receiver, such as a bill payment, and needs the receiver’s authorization. Entries travel in batches, not one at a time.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>1.3 — Authorization and the Nacha Operating Rules<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">Nacha writes the rules that participating banks follow. The originator must be able to show proof of authorization, and the ODFI is responsible for the entries its originators send.</small></span>
+            <span class="lesson-duration">16 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 2 -->
+      <div id="module-2" class="module-item">
+        <div class="module-header">
+          <div class="module-number">2</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Files, Batches, and SEC Codes</div>
+            <div class="module-subtitle">3 lessons · ~48 min</div>
+          </div>
+          <span class="module-chevron">›</span>
+        </div>
+        <div class="module-lessons">
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>2.1 — Anatomy of an ACH File<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">Every record is 94 characters long. A file holds a file header (type 1), batch headers (5), entry details (6), optional addenda (7), batch controls (8), and a file control (9).</small></span>
+            <span class="lesson-duration">18 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>2.2 — Choosing the Right SEC Code<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">The Standard Entry Class code states how the entry was authorized and who receives it. PPD covers consumer entries such as payroll, CCD and CTX cover business payments, WEB covers online consumer debits, and TEL covers phone authorizations.</small></span>
+            <span class="lesson-duration">16 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>2.3 — Common File Errors and How to Prevent Them<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">Files are often rejected because control totals, entry hashes, or batch counts do not match the entries. Validate totals and routing number check digits before you transmit.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Module 3 -->
+      <div id="module-3" class="module-item">
+        <div class="module-header">
+          <div class="module-number">3</div>
+          <div class="module-title-wrap">
+            <div class="module-title">Settlement, Same Day ACH, and Returns</div>
+            <div class="module-subtitle">4 lessons · ~58 min</div>
+          </div>
+          <span class="module-chevron">›</span>
+        </div>
+        <div class="module-lessons">
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>3.1 — Settlement Windows and Effective Dates<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">The effective entry date is the date the originator asks for settlement. Standard credits can settle in one or two banking days, and standard debits settle on the next banking day.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>3.2 — Same Day ACH: Windows and Limits<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">Same Day ACH settles eligible entries on the day they are sent if they meet a processing window. The limit is $1 million per payment. International (IAT) entries are not eligible.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>3.3 — Return Codes: R01, R02, R03, R10, and Beyond<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">R01 means insufficient funds, R02 account closed, and R03 no account or unable to locate the account. Most returns are due within two banking days. Unauthorized consumer debits, such as R10, can be returned for up to 60 calendar days.</small></span>
+            <span class="lesson-duration">16 min</span>
+          </div>
+          <div class="lesson-link lesson-outline">
+            <div class="lesson-icon" aria-hidden="true">•</div>
+            <span>3.4 — Notifications of Change and Return Rate Limits<small style="display:block;margin-top:0.35rem;color:var(--text-3);line-height:1.65;">A Notification of Change tells the originator to correct account details before the next entry. Nacha also monitors return rates: 0.5% for unauthorized debits, 3% for administrative returns, and 15% overall.</small></span>
+            <span class="lesson-duration">14 min</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div style="margin-top:2rem;text-align:center;">
+      <a href="index.html#courses" class="btn btn-primary">All Courses →</a>
+      <a href="lesson.html" class="btn btn-outline" style="margin-left:0.75rem;">Read a Sample Lesson</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">FinTech<span>·</span>Academy</div>
+      <p class="footer-desc" style="margin-top:0.5rem;">Course 3 of 4 — ACH Processing Deep Dive.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">This Course</div>
+      <ul class="footer-links">
+        <li><a href="#module-1">Module 1: How the ACH Network Works</a></li>
+        <li><a href="#module-2">Module 2: Files, Batches, and SEC Codes</a></li>
+        <li><a href="#module-3">Module 3: Settlement, Same Day ACH, and Returns</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">All Courses</div>
+      <ul class="footer-links">
+        <li><a href="course-fraud.html">Fraud Detection</a></li>
+        <li><a href="course-payments.html">Payments Fundamentals</a></li>
+        <li><a href="course-compliance.html">AML &amp; Compliance</a></li>
+        <li><a href="index.html">← Back to Catalog</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span class="footer-copyright">© 2026 FinTech Learning Academy — A portfolio project by Sulagna Sasmal</span>
+  </div>
+</footer>
+
+<script src="assets/js/progress.js"></script>
+<script src="assets/js/theme.js"></script>
+</body>
+</html>
